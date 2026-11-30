@@ -23,3 +23,26 @@
 .curator-profile{display:grid;grid-template-columns:72px minmax(0,1fr);gap:25px;padding:30px;border:1px solid var(--line);border-radius:8px;background:var(--card);margin-bottom:45px;scroll-margin-top:100px}.curator-initials{width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--green);color:var(--ink);font:28px/1 var(--serif);border:1px solid var(--line)}.curator-profile .eyebrow{margin-bottom:10px}.curator-profile h2{font-size:36px;margin-bottom:12px}.curator-affiliation{font-size:12px;line-height:1.85;color:var(--green-dark)}.curator-bio{font-size:13px;line-height:1.9;max-width:75ch;margin-top:18px}.curator-credit{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-size:10px;line-height:1.7;color:var(--body)}.curator-credit strong{color:var(--ink);font-weight:600}.curator-credit:hover strong{text-decoration:underline;text-underline-offset:3px}.curator-credit-initials{width:29px;height:29px;flex:0 0 29px;display:flex;align-items:center;justify-content:center;background:var(--green);border:1px solid var(--line);border-radius:50%;font:12px/1 var(--serif);color:var(--ink)}
 @media(max-width:600px){.curator-profile{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 20px}.curator-initials{width:58px;height:58px;font-size:23px}.curator-profile h2{font-size:32px}.curator-bio{font-size:13px}.curator-credit{font-size:10px}}
 @media print{.curator-profile{background:white;border-color:#ddd;padding:18px;break-inside:avoid}.curator-profile h2,.curator-bio,.curator-affiliation{color:#222}.curator-bio{font-size:10px}}
+
+/* Workflow reporter stocks and microscopy examples. */
+.reporter-table th[scope="row"] { overflow-wrap: anywhere; }
+.workflow-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.workflow-figures figure {
+  margin: 0;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.workflow-figures img { display: block; width: 100%; height: auto; }
+.workflow-figures figcaption { margin-top: 10px; font-size: .875rem; }
+@media (max-width: 600px) {
+ .workflow-figures { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .workflow-figures figure, .reporter-table tr { break-inside: avoid; }
+}
