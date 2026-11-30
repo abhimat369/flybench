@@ -1,6 +1,6 @@
 window.FLYBENCH_DATA = {
   "version": "0.2",
-  "checked": "2026-11-18",
+  "checked": "2026-11-27",
   "categories": [
     {
       "id": "care",
@@ -285,6 +285,54 @@ window.FLYBENCH_DATA = {
       "organization": "Frontiers in Physiology · doi:10.3389/fphys.2018.00438",
       "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2018.00438/full",
       "kind": "Primary paper · conditioning dose and timing"
+    },
+    "ingenIhc": {
+      "title": "Lee et al. (2016): adult fly brain immunohistochemistry",
+      "organization": "PLOS ONE · doi:10.1371/journal.pone.0152935",
+      "url": "https://doi.org/10.1371/journal.pone.0152935",
+      "kind": "Primary paper"
+    },
+    "fusionNames": {
+      "title": "FlyBase nomenclature: fusion genes",
+      "organization": "FlyBase · nomenclature section 4.2.3",
+      "url": "https://wiki.flybase.org/wiki/FlyBase:Nomenclature",
+      "kind": "Nomenclature reference"
+    },
+    "denmark": {
+      "title": "Nicolaï et al. (2010): DenMark and dendritic labeling",
+      "organization": "PNAS · doi:10.1073/pnas.1010198107",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21059961/",
+      "kind": "Primary paper"
+    },
+    "sytEgfp": {
+      "title": "FlyBase: UAS-syt.eGFP recombinant construct",
+      "organization": "FlyBase · FBtp0016185",
+      "url": "https://flybase.org/reports/FBtp0016185",
+      "kind": "Construct record"
+    },
+    "bmmNls": {
+      "title": "Men et al. (2016): bmm promoter-driven nuclear GFP",
+      "organization": "BioMed Research International · doi:10.1155/2016/6293163",
+      "url": "https://doi.org/10.1155/2016/6293163",
+      "kind": "Primary paper"
+    },
+    "bmmProvenance": {
+      "title": "Dh44 study: provenance of the Kamei bmm::GFP stock",
+      "organization": "eLife · key resources table",
+      "url": "https://elifesciences.org/articles/99258",
+      "kind": "Primary paper"
+    },
+    "antiGfp3e6": {
+      "title": "Invitrogen: mouse anti-GFP, clone 3E6 (A11120)",
+      "organization": "Thermo Fisher Scientific",
+      "url": "https://www.thermofisher.com/antibody/product/A-11120.html",
+      "kind": "Manufacturer datasheet"
+    },
+    "antiDsred632496": {
+      "title": "Takara: DsRed polyclonal antibody (632496)",
+      "organization": "Takara Bio Korea · DsRed, mCherry and tdTomato selection guide",
+      "url": "https://www.takara.co.kr/web01/product/productList.asp?lcode=632496",
+      "kind": "Manufacturer datasheet"
     }
   },
   "protocols": [
@@ -2426,9 +2474,295 @@ window.FLYBENCH_DATA = {
       "kind": "Workflow guide",
       "parameters": [],
       "related": [
-        "adult-brain-dissection"
+        "adult-brain-dissection",
+        "gfp-rfp-immunostaining"
       ],
       "checked": "2026-11-17"
+    },
+    {
+      "slug": "gfp-rfp-immunostaining",
+      "title": "Immunostain GFP and RFP reporters in adult fly brains",
+      "category": "imaging",
+      "kind": "Lab-adapted template",
+      "level": "Advanced",
+      "checked": "2026-11-27",
+      "summary": "Choose a fluorescent reporter, stain whole-mount adult brains and interpret membrane, nuclear and compartment-specific labeling.",
+      "time": "2 days, or 3 with an extended primary incubation",
+      "sourceNote": "This workflow records an INGEN Lab adaptation of an adult brain immunostaining method described by Lee et al. (2016). The lab workflow uses 4 °C fixation, goat serum blocking and direct secondary addition to the re-blocking solution. The antibody preparation volumes below apply to a single antibody. Choose and verify conditions for a combined stain separately.",
+      "rationale": [
+        "First check what controls transcription. GAL4 drives a UAS responder, LexA drives a LexAop responder, and QF drives a QUAS responder. A directly driven reporter such as bmm promoter::GFP has its regulatory DNA in the same construct and can be used without a separate driver.",
+        "Then check what the reporter protein labels. Membrane-targeted GFP or RFP outlines cell bodies and processes. Nuclear-targeted GFP produces compact signals in nuclei within the labeled cell bodies. Endogenous protein tags report where the tagged protein is distributed.",
+        "In formal FlyBase fusion-gene nomenclature, :: separates joined protein-coding regions. For example, UAS-mCD8::GFP encodes an mCD8–GFP fusion expressed under UAS control, and UAS-nLacZ::GFP encodes GFP fused to nuclear-targeted LacZ. In the informal label bmm promoter::GFP, the left side denotes regulatory DNA upstream of an NLS-tagged GFP reporter. Consult the construct description when a shortened stock name is ambiguous."
+      ],
+      "timeline": [
+        [
+          "Day 1",
+          "Dissect, fix, wash and block",
+          "The first block determines the day’s length. Start the primary incubation at 4 °C."
+        ],
+        [
+          "Overnight",
+          "Primary antibody",
+          "Typically 12 h. The lab notes allow an extended incubation up to 36 h."
+        ],
+        [
+          "Day 2 or 3",
+          "Wash, re-block, incubate with secondary, wash and mount",
+          "Allow approximately 6 h. Protect samples from light from secondary addition onward."
+        ]
+      ],
+      "materials": [
+        "Adult flies expressing the chosen GFP or RFP reporter and matched controls",
+        "Dissection tools, cold PBS or AHL for holding dissected brains, and vessels for whole-mount staining",
+        "Working fix buffer, 37% formaldehyde, wash buffer, blocking buffer and 1.25× PDA mounting solution",
+        "Mouse anti-GFP A11120 or rabbit anti-DsRed 632496 and the corresponding fluorescent secondary",
+        "Slides, coverslips and a fluorescence microscope with the relevant channels"
+      ],
+      "parameters": [
+        [
+          "Working fix buffer, before formaldehyde addition",
+          "100 mM PIPES (pH 6.9), 1 mM EGTA, 2 mM MgSO₄, 150 mM NaCl and 1% Triton X-100."
+        ],
+        [
+          "5× fix buffer stock, 20 mL",
+          "Add 3.02 g PIPES to 13–17 mL distilled water and adjust to pH 6.9 with 3 M NaOH. Add 0.038 g EGTA, 0.049 g MgSO₄·7H₂O and 0.877 g NaCl. Bring to 20 mL with distilled water, filter and store at 4 °C."
+        ],
+        [
+          "Separate 5% Triton X-100 stock",
+          "Bring 1 mL Triton X-100 to 20 mL with distilled water and store at 4 °C. Mix 200 µL of the 5× fix buffer stock, 200 µL of the Triton stock and 600 µL water to make 1 mL of working fix buffer."
+        ],
+        [
+          "Wash buffer",
+          "0.2% (w/v) saponin in 1× PBS. Dissolve 0.10 g saponin and bring to 50 mL with 1× PBS."
+        ],
+        [
+          "Blocking buffer",
+          "Wash buffer plus 5 µL goat serum per mL (0.5% v/v)."
+        ],
+        [
+          "GFP antibody pair",
+          "Invitrogen A11120, mouse monoclonal anti-GFP (clone 3E6), with A11029, goat anti-mouse IgG Alexa Fluor 488."
+        ],
+        [
+          "Red reporter antibody pair",
+          "Takara 632496, rabbit polyclonal anti-DsRed for DsRed, mCherry and tdTomato, with A11036, goat anti-rabbit IgG Alexa Fluor 568. Confirm reactivity for unspecified RFP variants."
+        ],
+        [
+          "Other secondaries in the lab notes",
+          "A11034 is goat anti-rabbit Alexa Fluor 488. A11031 and A11004 are goat anti-mouse Alexa Fluor 568. Match the secondary to the primary antibody host and the desired imaging channel."
+        ],
+        [
+          "1.25× PDA mounting solution",
+          "37.5% glycerol, 187.5 mM NaCl and 62.5 mM Tris, pH 8.8."
+        ]
+      ],
+      "reporters": [
+        [
+          "UAS-mCD8::GFP/CyO (II)",
+          "J-2 / f4",
+          "BDSC 5137 record",
+          "Membrane GFP. The lab vial is recorded over CyO. The stock center genotype for 5137 lists two insertions without CyO.",
+          "https://flybase.org/reports/FBst0005137"
+        ],
+        [
+          "UAS-mCD8::GFP (III)",
+          "T-1 / c6",
+          "",
+          "Membrane GFP."
+        ],
+        [
+          "UAS-tdTomato",
+          "Ask a lab member",
+          "",
+          "Confirm the exact construct and targeting for the vial in use."
+        ],
+        [
+          "UAS-nLacZ::GFP",
+          "",
+          "",
+          "Nuclear-targeted LacZ–GFP fusion, as described in the lab notes."
+        ],
+        [
+          "LexAop2-mCherry-HA",
+          "V1E2",
+          "KDRC K1238 (lab record)",
+          "Nuclear signal reported in the lab. The complete catalog construct remains unverified."
+        ],
+        [
+          "13XLexAop2-mCD8::GFP",
+          "2026 BDSC order",
+          "BDSC 32205",
+          "Membrane GFP (II). Full genotype: w[*]; P{y[+t7.7] w[+mC]=13XLexAop2-mCD8::GFP}attP40/CyO.",
+          "https://scicrunch.org/resolver/RRID:BDSC_32205"
+        ],
+        [
+          "13xLexAop2-CD4-tdTom",
+          "2026 BDSC order",
+          "BDSC 77139",
+          "Membrane tdTomato attached to the human CD4 transmembrane domain (III). Full genotype: w[*]; PBac{y[+mDint2] w[+mC]=13xLexAop2-CD4-tdTom}VK00033/TM6B, Tb[1].",
+          "https://flybase.org/reports/FBtp0125807"
+        ],
+        [
+          "QUAS-tdTomato/TM6B, Tb",
+          "T-1 / a10",
+          "Gift: C. Montell (Yali)",
+          "Confirm subcellular targeting for this vial."
+        ],
+        [
+          "QUAS-mCD8::GFP",
+          "T-2 / g10",
+          "",
+          "Membrane GFP."
+        ],
+        [
+          "UAS-myrGFP, QUAS-mtdTomato-3xHA",
+          "U-1 / e4",
+          "BDSC 77124",
+          "Membrane GFP and tdTomato. The catalog genotype also carries trans-Tango at attP40 (II).",
+          "https://scicrunch.org/resolver/RRID:BDSC_77124"
+        ],
+        [
+          "10XUAS-IVS-mCD8::RFP, 13XLexAop2-mCD8::GFP",
+          "2026 BDSC order",
+          "BDSC 32229",
+          "Two X-linked membrane responders. Check inheritance by sex. The red fluorescent protein variant is unspecified in the construct record. Full genotype: y[1] w[*] P{y[+t7.7] w[+mC]=10XUAS-IVS-mCD8::RFP}attP18 P{y[+t7.7] w[+mC]=13XLexAop2-mCD8::GFP}su(Hw)attP8.",
+          "https://scicrunch.org/resolver/RRID:BDSC_32229"
+        ],
+        [
+          "LexAop-rCD2::RFP, UAS-mCD8::GFP",
+          "T-2 / f5",
+          "BDSC 67093-derived lab stock",
+          "Membrane RFP and GFP. The lab stock carries ppk28-LexA/TM6B on III. Segregate the ppk28-LexA driver if using this as a responder with a different LexA driver.",
+          "https://scicrunch.org/resolver/RRID:BDSC_67093"
+        ],
+        [
+          "UAS-DenMark, UAS-syt.eGFP",
+          "",
+          "BDSC 33064",
+          "The paired responders on II label somatodendritic regions (ICAM5–mCherry) and synaptic vesicle-rich regions (Syt1–EGFP). Full catalog genotype: w[1118]; P{w[+mC]=UAS-DenMark}2, P{w[+mC]=UAS-syt.eGFP}2; In(3L)D, mirr[SaiD1] D[1]/TM6C, Sb[1] Tb[1].",
+          "https://scicrunch.org/resolver/RRID:BDSC_33064"
+        ],
+        [
+          "bmm promoter::GFP (III)",
+          "",
+          "Gift: Dr. Kaeko Kamei",
+          "Direct promoter reporter. NLS-tagged GFP was observed in third-instar larval salivary gland nuclei. The GFP signal reports bmm promoter activity.",
+          "https://doi.org/10.1155/2016/6293163"
+        ]
+      ],
+      "reporterNote": "Codes such as V1E2 are INGEN Lab identifiers. Rack and position codes are shown as recorded. Catalog prefixes used here include K for KDRC, B for BDSC and V for VDRC. Ask Junseo Yun about the three reporters acquired in the fall 2026 BDSC order.",
+      "steps": [
+        {
+          "title": "Select and express a reporter",
+          "action": "Choose a reporter for the biological question. For a responder, cross it to the matching driver and select F₁ adults carrying both elements. Check insertion chromosomes and balancer markers before collecting flies.",
+          "why": "Expression control and subcellular targeting determine which cells and structures will be visible."
+        },
+        {
+          "title": "Dissect adult brains",
+          "action": "Dissect 10–20 adult brains. Aim for 10 brains in 15 min. If the dissection takes longer, hold the brains in cold PBS or AHL so you can start fixing the batch together.",
+          "why": "Starting fixation together makes the fixation interval consistent across the batch."
+        },
+        {
+          "title": "Fix at 4 °C",
+          "action": "Mix 940 µL of working fix buffer with 60 µL of 37% formaldehyde. Fix the brains for 30–45 min at 4 °C.",
+          "why": "Fixation time and temperature can affect tissue morphology and antibody signal."
+        },
+        {
+          "title": "Wash three times",
+          "action": "Use 700–1,000 µL of wash buffer per exchange. Wash for 15 min each time. The lab also uses 10 min per wash when needed. Keep all three exchanges at each wash step.",
+          "why": "Repeated exchanges remove residual fixative or antibody."
+        },
+        {
+          "title": "Block the tissue",
+          "action": "Add 1 mL of blocking buffer. Block for 8 h at 4 °C. Lab notes also list a 4 h block and a 30–60 min room-temperature option.",
+          "why": "Blocking reduces nonspecific antibody binding."
+        },
+        {
+          "title": "Incubate with primary antibody overnight",
+          "action": "Mix 1 µL of primary antibody stock with 999 µL of blocking buffer (1:1,000). Apply 200 µL per sample. Incubate at 4 °C for about 12 h overnight or up to 36 h.",
+          "why": "Keeping dilution, volume and duration consistent makes batches easier to compare."
+        },
+        {
+          "title": "Wash and re-block",
+          "action": "Wash three times using the same wash scheme. Add 200 µL of blocking buffer and re-block for 15 min.",
+          "why": "The final 200 µL provides the diluent for the direct addition of secondary antibody."
+        },
+        {
+          "title": "Add secondary directly to the blocking buffer",
+          "action": "Leave the 200 µL of blocking buffer in place and add 1 µL of matching secondary antibody stock (approximately 1:200, or 1:201 by final volume). Incubate for 4 h at 4 °C. Protect from light from this step onward and discard the secondary antibody solution after use.",
+          "why": "Matching the secondary to the primary host produces the intended fluorescence channel."
+        },
+        {
+          "title": "Wash, mount and image",
+          "action": "Wash three times using the same wash scheme. Mount in 1.25× PDA solution and allow about 15 min for mounting. Record orientation, channel settings and any z-stack projection method.",
+          "why": "Orientation, acquisition and projection affect how anatomical patterns appear."
+        }
+      ],
+      "controls": [
+        "Process a known reporter-positive sample alongside the experimental tissue.",
+        "Include a reporter-negative sample or a no-primary control as appropriate. Native reporter fluorescence can remain in a no-primary control.",
+        "For two-channel examples, use single-label controls when checking whether signal from one fluorophore appears in the other channel."
+      ],
+      "record": [
+        "Fly genotype, reporter stock, sex and age",
+        "Tissue and number of brains",
+        "Dissection interval and fixation conditions",
+        "Antibody catalog numbers, lots and dilutions",
+        "Wash schedule and primary reuse history",
+        "Mounting orientation, image scale and channel settings"
+      ],
+      "figures": [
+        {
+          "src": "assets/eb-denmark-syt-egfp.png",
+          "alt": "Green Syt1–EGFP in the central ellipsoid body and red DenMark in flanking structures.",
+          "caption": "A. 5-HT7[GAL4] > UAS-DenMark, UAS-syt.eGFP. Green Syt1–EGFP is prominent in the central ellipsoid body (EB). Red DenMark is prominent in the labeled structures flanking the EB."
+        },
+        {
+          "src": "assets/eb-mcd8-gfp.png",
+          "alt": "Green membrane-targeted GFP outlining the ellipsoid body and associated projections.",
+          "caption": "B. 5-HT7[GAL4] > UAS-mCD8::GFP. Membrane-targeted GFP outlines the EB and the processes projecting to it."
+        }
+      ],
+      "figureNote": "Representative INGEN Lab images supplied by Junseo Yun. DenMark can label cell bodies as well as dendrites. Syt1–EGFP identifies synaptic vesicle-rich regions. Use these images to compare labeling patterns qualitatively.",
+      "analysis": [
+        "For cell counting, use a nuclear-localized GFP reporter. Concentrating signal in the nucleus of each labeled cell body produces compact fluorescent spots that are easier to separate and count. If nuclei overlap in a projection, inspect the original z-stack and count each labeled nucleus once.",
+        "Match scale, acquisition settings and image processing before making quantitative comparisons across preparations."
+      ],
+      "quality": [
+        "The lab notes describe recovering the full 200 µL primary solution and using it up to two more times. Storage temperature and duration for recovered antibody still require lab confirmation. The notes call for fresh primary antibody when using the alternate PFA fixation procedure."
+      ],
+      "expected": "Membrane markers show neuron morphology, nuclear markers separate labeled nuclei, and compartment-enriched reporters show different regions of the same driver-defined population. Assigning individual synapses or partners requires independent evidence.",
+      "troubleshooting": [
+        {
+          "problem": "Weak or inconsistent fluorescence",
+          "action": "Check the selected F₁ genotype, reporter-positive sample, fixation time and temperature, primary dilution and whether the primary had been reused."
+        },
+        {
+          "problem": "High background or unexpected channel signal",
+          "action": "Review the wash exchanges, primary host and secondary pairing. Compare with the appropriate negative or single-label control."
+        },
+        {
+          "problem": "Uncertain counts in the projection",
+          "action": "Return to the original image stack and follow the fluorescent nuclei across optical sections."
+        }
+      ],
+      "sources": [
+        "ingenIhc",
+        "brain",
+        "gal4",
+        "fusionNames",
+        "denmark",
+        "sytEgfp",
+        "bmmNls",
+        "bmmProvenance",
+        "antiGfp3e6",
+        "antiDsred632496"
+      ],
+      "related": [
+        "brain-immunostaining",
+        "adult-brain-dissection",
+        "gal4-uas"
+      ]
     },
     {
       "slug": "cschrimson",
