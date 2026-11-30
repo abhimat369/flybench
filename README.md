@@ -1,6 +1,6 @@
 # FlyBench - The Drosophila Lab Handbook
 
-A complete static handbook website with 55 protocols and guides, eight experiment sections, 39 source records and 51 glossary terms. Edition 0.2 is a source-linked editorial draft, not an independently validated laboratory SOP collection.
+A complete static handbook website with 56 protocols and guides, eight experiment sections, 47 source records and 51 glossary terms. Edition 0.2 is a source-linked editorial draft, not an independently validated laboratory SOP collection.
 
 ## Pages and features
 
